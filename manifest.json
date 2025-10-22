@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Google Meet Transcript Capture",
+  "version": "1.0.0",
+  "description": "Capture and export real-time transcripts from Google Meet with speaker identification and privacy-focused local storage",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://meet.google.com/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png"
+    }
+  },
+  "content_scripts": [{
+    "matches": ["https://meet.google.com/*"],
+    "js": ["content/content.js"],
+    "run_at": "document_idle"
+  }],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options/options.html",
+  "web_accessible_resources": [{
+    "resources": ["assets/*"],
+    "matches": ["https://meet.google.com/*"]
+  }]
+}
